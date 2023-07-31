@@ -1,0 +1,81 @@
+-- Drop tables (if they exist) to ensure clean execution
+DROP TABLE IF EXISTS Track;
+DROP TABLE IF EXISTS Album;
+DROP TABLE IF EXISTS Artist;
+DROP TABLE IF EXISTS Genre;
+DROP TABLE IF EXISTS MediaType;
+
+-- Create tables
+CREATE TABLE Artist (
+  ArtistId INT NOT NULL,
+  Name VARCHAR(120) NOT NULL,
+  PRIMARY KEY (ArtistId)
+);
+
+CREATE TABLE Album (
+  AlbumId INT NOT NULL,
+  Title VARCHAR(160) NOT NULL,
+  ArtistId INT NOT NULL,
+  PRIMARY KEY (AlbumId),
+  FOREIGN KEY (ArtistId) REFERENCES Artist(ArtistId)
+);
+
+CREATE TABLE Genre (
+  GenreId INT NOT NULL,
+  Name VARCHAR(120) NOT NULL,
+  PRIMARY KEY (GenreId)
+);
+
+CREATE TABLE MediaType (
+  MediaTypeID INT NOT NULL,
+  Name VARCHAR(120) NOT NULL,
+  PRIMARY KEY (MediaTypeID)
+);
+
+CREATE TABLE Track (
+  TrackId INT NOT NULL,
+  Name VARCHAR(200) NOT NULL,
+  AlbumId INT,
+  MediaTypeId INT NOT NULL,
+  GenreId INT,
+  Composer VARCHAR(220),
+  Milliseconds INT NOT NULL,
+  Bytes INT NOT NULL,
+  UnitPrice DECIMAL(10, 2) NOT NULL,
+  PRIMARY KEY (TrackId),
+  FOREIGN KEY (AlbumId) REFERENCES Album(AlbumId),
+  FOREIGN KEY (MediaTypeId) REFERENCES MediaType(MediaTypeID),
+  FOREIGN KEY (GenreId) REFERENCES Genre(GenreId)
+);
+
+-- Insert data into tables
+INSERT INTO Artist (ArtistId, Name) VALUES
+(101, 'Artist 1'),
+(102, 'Artist 2'),
+(103, 'Artist 3');
+
+INSERT INTO Album (AlbumId, Title, ArtistId) VALUES
+(201, 'Album 1', 101),
+(202, 'Album 2', 101),
+(203, 'Album 3', 102),
+(204, 'Album 4', 103);
+
+INSERT INTO Genre (GenreId, Name) VALUES
+(301, 'Genre 1'),
+(302, 'Genre 2'),
+(303, 'Genre 3');
+
+INSERT INTO MediaType (MediaTypeID, Name) VALUES
+(401, 'Media Type 1'),
+(402, 'Media Type 2'),
+(403, 'Media Type 3');
+
+INSERT INTO Track (TrackId, Name, AlbumId, MediaTypeId, GenreId, Composer, Milliseconds, Bytes, UnitPrice) VALUES
+(5001, 'Track 1', 201, 401, 301, 'Composer 1', 180000, 5242880, 1.29),
+(5002, 'Track 2', 201, 401, 302, 'Composer 2', 240000, 6291456, 0.99),
+(5003, 'Track 3', 202, 402, 303, 'Composer 3', 210000, 7340032, 1.49),
+(5004, 'Track 4', 203, 402, 301, 'Composer 4', 185000, 8388608, 1.09),
+(5005, 'Track 5', 203, 403, 302, 'Composer 5', 200000, 9437184, 0.89),
+(5006, 'Track 6', 204, 403, 303, 'Composer 6', 220000, 10485760, 1.19);
+
+-- Optional: Insert additional data as needed
