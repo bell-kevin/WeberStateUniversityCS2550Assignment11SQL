@@ -1,47 +1,47 @@
 -- Drop tables (if they exist) to ensure clean execution
-DROP TABLE IF EXISTS Track;
-DROP TABLE IF EXISTS Album;
-DROP TABLE IF EXISTS Artist;
-DROP TABLE IF EXISTS Genre;
-DROP TABLE IF EXISTS MediaType;
+DROP TABLE Track;
+DROP TABLE Album;
+DROP TABLE Artist;
+DROP TABLE Genre;
+DROP TABLE MediaType;
 
 -- Create tables
 CREATE TABLE Artist (
-  ArtistId INT NOT NULL,
-  Name VARCHAR(120) NOT NULL,
+  ArtistId NUMBER(3) NOT NULL,
+  Name VARCHAR2(120) NOT NULL,
   PRIMARY KEY (ArtistId)
 );
 
 CREATE TABLE Album (
-  AlbumId INT NOT NULL,
-  Title VARCHAR(160) NOT NULL,
-  ArtistId INT NOT NULL,
+  AlbumId NUMBER(3) NOT NULL,
+  Title VARCHAR2(160) NOT NULL,
+  ArtistId NUMBER(3) NOT NULL,
   PRIMARY KEY (AlbumId),
   FOREIGN KEY (ArtistId) REFERENCES Artist(ArtistId)
 );
 
 CREATE TABLE Genre (
-  GenreId INT NOT NULL,
-  Name VARCHAR(120) NOT NULL,
+  GenreId NUMBER(3) NOT NULL,
+  Name VARCHAR2(120) NOT NULL,
   PRIMARY KEY (GenreId)
 );
 
 CREATE TABLE MediaType (
-  MediaTypeID INT NOT NULL,
-  Name VARCHAR(120) NOT NULL,
+  MediaTypeID NUMBER(3) NOT NULL,
+  Name VARCHAR2(120) NOT NULL,
   PRIMARY KEY (MediaTypeID)
 );
 
 CREATE TABLE Track (
-  TrackId INT NOT NULL,
-  Name VARCHAR(200) NOT NULL,
-  AlbumId INT,
-  MediaTypeId INT NOT NULL,
-  GenreId INT,
-  Composer VARCHAR(220),
-  Milliseconds INT NOT NULL,
-  Bytes INT NOT NULL,
-  UnitPrice DECIMAL(10, 2) NOT NULL,
+  TrackId NUMBER(4) NOT NULL,
+  Name VARCHAR2(200) NOT NULL,
+  AlbumId NUMBER(3),
+  MediaTypeId NUMBER(3) NOT NULL,
+  GenreId NUMBER(3),
+  Composer VARCHAR2(220),
+  Milliseconds NUMBER(10) NOT NULL,
+  Bytes NUMBER(10) NOT NULL,
+  UnitPrice NUMBER(10, 2) NOT NULL,
   PRIMARY KEY (TrackId),
   FOREIGN KEY (AlbumId) REFERENCES Album(AlbumId),
   FOREIGN KEY (MediaTypeId) REFERENCES MediaType(MediaTypeID),
@@ -50,98 +50,204 @@ CREATE TABLE Track (
 
 -- Insert data into tables
 INSERT INTO Genre (GenreId, Name) VALUES
-(1, 'Rock'),
-(2, 'Jazz'),
-(3, 'Metal'),
-(4, 'Alternative Punk'),
-(5, 'Rock And Roll'),
-(6, 'Blues'),
-(7, 'Latin'),
-(8, 'Reggae'),
-(9, 'Pop'),
-(10, 'Soundtrack'),
-(11, 'Bossa Nova'),
-(12, 'Easy Listening'),
-(13, 'Heavy Metal'),
-(14, 'R ' || chr(38) || ' B Soul'),
-(15, 'Electronica Dance'),
-(16, 'World'),
-(17, 'Hip Hop Rap'),
-(18, 'Science Fiction'),
-(19, 'TV Shows'),
-(20, 'Sci Fi and Fantasy'),
-(21, 'Drama'),
-(22, 'Comedy'),
-(23, 'Alternative'),
-(24, 'Classicaly'),
+(1, 'Rock');
+INSERT INTO Genre (GenreId, Name) VALUES
+(2, 'Jazz');
+INSERT INTO Genre (GenreId, Name) VALUES
+(3, 'Metal');
+INSERT INTO Genre (GenreId, Name) VALUES
+(4, 'Alternative Punk');
+INSERT INTO Genre (GenreId, Name) VALUES
+(5, 'Rock And Roll');
+INSERT INTO Genre (GenreId, Name) VALUES
+(6, 'Blues');
+INSERT INTO Genre (GenreId, Name) VALUES
+(7, 'Latin');
+INSERT INTO Genre (GenreId, Name) VALUES
+(8, 'Reggae');
+INSERT INTO Genre (GenreId, Name) VALUES
+(9, 'Pop');
+INSERT INTO Genre (GenreId, Name) VALUES
+(10, 'Soundtrack');
+INSERT INTO Genre (GenreId, Name) VALUES
+(11, 'Bossa Nova');
+INSERT INTO Genre (GenreId, Name) VALUES
+(12, 'Easy Listening');
+INSERT INTO Genre (GenreId, Name) VALUES
+(13, 'Heavy Metal');
+INSERT INTO Genre (GenreId, Name) VALUES
+(14, 'R & B Soul');
+INSERT INTO Genre (GenreId, Name) VALUES
+(15, 'Electronica Dance');
+INSERT INTO Genre (GenreId, Name) VALUES
+(16, 'World');
+INSERT INTO Genre (GenreId, Name) VALUES
+(17, 'Hip Hop Rap');
+INSERT INTO Genre (GenreId, Name) VALUES
+(18, 'Science Fiction');
+INSERT INTO Genre (GenreId, Name) VALUES
+(19, 'TV Shows');
+INSERT INTO Genre (GenreId, Name) VALUES
+(20, 'Sci Fi and Fantasy');
+INSERT INTO Genre (GenreId, Name) VALUES
+(21, 'Drama');
+INSERT INTO Genre (GenreId, Name) VALUES
+(22, 'Comedy');
+INSERT INTO Genre (GenreId, Name) VALUES
+(23, 'Alternative');
+INSERT INTO Genre (GenreId, Name) VALUES
+(24, 'Classicaly');
+INSERT INTO Genre (GenreId, Name) VALUES
 (25, 'Opera');
 
 INSERT INTO MediaType (MediaTypeID, Name) VALUES
-(1, 'MPEG audio file'),
-(2, 'Protected AAC audio file'),
-(3, 'Protected MPEG4 video file'),
-(4, 'Purchased AAC audio file'),
+(1, 'MPEG audio file');
+INSERT INTO MediaType (MediaTypeID, Name) VALUES
+(2, 'Protected AAC audio file');
+INSERT INTO MediaType (MediaTypeID, Name) VALUES
+(3, 'Protected MPEG4 video file');
+INSERT INTO MediaType (MediaTypeID, Name) VALUES
+(4, 'Purchased AAC audio file');
+INSERT INTO MediaType (MediaTypeID, Name) VALUES
 (5, 'AAC audio file');
 
 INSERT INTO Artist (ArtistId, Name) VALUES
-(1, 'AC DC'),
-(2, 'Accept'),
-(3, 'Aerosmith'),
-(4, 'Alanis Morissette'),
-(5, 'Alice In Chains'),
-(6, 'Antonio Carlos Jobim'),
-(7, 'Apocalyptica'),
-(8, 'Audioslave'),
-(9, 'BackBeat'),
-(10, 'Billy Cobham'),
-(11, 'Black Label Society'),
+(1, 'AC DC');
+INSERT INTO Artist (ArtistId, Name) VALUES
+(2, 'Accept');
+INSERT INTO Artist (ArtistId, Name) VALUES
+(3, 'Aerosmith');
+INSERT INTO Artist (ArtistId, Name) VALUES
+(4, 'Alanis Morissette');
+INSERT INTO Artist (ArtistId, Name) VALUES
+(5, 'Alice In Chains');
+INSERT INTO Artist (ArtistId, Name) VALUES
+(6, 'Antonio Carlos Jobim');
+INSERT INTO Artist (ArtistId, Name) VALUES
+(7, 'Apocalyptica');
+INSERT INTO Artist (ArtistId, Name) VALUES
+(8, 'Audioslave');
+INSERT INTO Artist (ArtistId, Name) VALUES
+(9, 'BackBeat');
+INSERT INTO Artist (ArtistId, Name) VALUES
+(10, 'Billy Cobham');
+INSERT INTO Artist (ArtistId, Name) VALUES
+(11, 'Black Label Society');
+INSERT INTO Artist (ArtistId, Name) VALUES
 (12, 'Black Sabbath');
 
 INSERT INTO Album (AlbumId, Title, ArtistId) VALUES
-(1, 'For Those About To Rock We Salute You', 1),
-(2, 'Balls to the Wall', 2),
-(3, 'Restless and Wild', 2),
-(4, 'Let There Be Rock', 1),
-(5, 'Big Ones', 3),
-(6, 'Jagged Little Pill', 4),
-(7, 'Facelift', 5),
-(8, 'Warner 25 Anos', 6),
-(9, 'Plays Metallica By Four Cellos', 7),
-(10, 'Audioslave', 8),
-(11, 'Out Of Exile', 8),
-(12, 'BackBeat Soundtrack', 9),
-(13, 'The Best Of Billy Cobham', 10),
-(14, 'Alcohol Fueled Brewtality Live! [Disc 1]', 11),
-(15, 'Alcohol Fueled Brewtality Live! [Disc 2]', 11),
-(16, 'Black Sabbath', 12),
-(17, 'Black Sabbath Vol. 4 (Remaster)', 12),
-(34, 'Chill: Brazil (Disc 2)', 6),
+(1, 'For Those About To Rock We Salute You', 1);
+INSERT INTO Album (AlbumId, Title, ArtistId) VALUES
+(2, 'Balls to the Wall', 2);
+INSERT INTO Album (AlbumId, Title, ArtistId) VALUES
+(3, 'Restless and Wild', 2);
+INSERT INTO Album (AlbumId, Title, ArtistId) VALUES
+(4, 'Let There Be Rock', 1);
+INSERT INTO Album (AlbumId, Title, ArtistId) VALUES
+(5, 'Big Ones', 3);
+INSERT INTO Album (AlbumId, Title, ArtistId) VALUES
+(6, 'Jagged Little Pill', 4);
+INSERT INTO Album (AlbumId, Title, ArtistId) VALUES
+(7, 'Facelift', 5);
+INSERT INTO Album (AlbumId, Title, ArtistId) VALUES
+(8, 'Warner 25 Anos', 6);
+INSERT INTO Album (AlbumId, Title, ArtistId) VALUES
+(9, 'Plays Metallica By Four Cellos', 7);
+INSERT INTO Album (AlbumId, Title, ArtistId) VALUES
+(10, 'Audioslave', 8);
+INSERT INTO Album (AlbumId, Title, ArtistId) VALUES
+(11, 'Out Of Exile', 8);
+INSERT INTO Album (AlbumId, Title, ArtistId) VALUES
+(12, 'BackBeat Soundtrack', 9);
+INSERT INTO Album (AlbumId, Title, ArtistId) VALUES
+(13, 'The Best Of Billy Cobham', 10);
+INSERT INTO Album (AlbumId, Title, ArtistId) VALUES
+(14, 'Alcohol Fueled Brewtality Live! [Disc 1]', 11);
+INSERT INTO Album (AlbumId, Title, ArtistId) VALUES
+(15, 'Alcohol Fueled Brewtality Live! [Disc 2]', 11);
+INSERT INTO Album (AlbumId, Title, ArtistId) VALUES
+(16, 'Black Sabbath', 12);
+INSERT INTO Album (AlbumId, Title, ArtistId) VALUES
+(17, 'Black Sabbath Vol. 4 (Remaster)', 12);
+INSERT INTO Album (AlbumId, Title, ArtistId) VALUES
+(34, 'Chill: Brazil (Disc 2)', 6);
+INSERT INTO Album (AlbumId, Title, ArtistId) VALUES
 (271, 'Revelations', 8);
 
 INSERT INTO Track (TrackId, Name, AlbumId, MediaTypeId, GenreId, Composer, Milliseconds, Bytes, UnitPrice) VALUES
-(51, 'We Die Young', 7, 1, 1, 'Jerry Cantrell', 152084, 4925362, 0.99),
-(52, 'Man In The Box', 7, 1, 1, 'Jerry Cantrell, Layne Staley', 286641, 9310272, 0.99),
-(63, 'Desafinado', 8, 1, 2, NULL, 185338, 5990473, 0.99),
-(64, 'Garota De Ipanema', 8, 1, 2, NULL, 285048, 9348428, 0.99),
-(77, 'Enter Sandman', 9, 1, 3, 'Apocalyptica', 221701, 7286305, 0.99),
-(78, 'Master Of Puppets', 9, 1, 3, 'Apocalyptica', 436453, 14375310, 0.99),
-(85, 'Cochise', 10, 1, 1, 'Audioslave Chris Cornell', 222380, 5339931, 0.99),
-(86, 'Show Me How to Live', 10, 1, 1, 'Audioslave Chris Cornell', 277890, 6672176, 0.99),
-(99, 'Your Time Has Come', 11, 1, 4, 'Cornell, Commerford, Morello, Wilk', 255529, 8273592, 0.99),
-(100, 'Out Of Exile', 11, 1, 4, 'Cornell, Commerford, Morello, Wilk', 291291, 9506571, 0.99),
-(111, 'Money', 12, 1, 5, 'Berry Gordy, Jr. Janie Bradford', 147591, 2365897, 0.99),
-(112, 'Long Tall Sally', 12, 1, 5, 'Enotris Johnson Little Richard Robert "Bumps" Blackwell', 106396, 1707084, 0.99),
-(123, 'Quadrant', 13, 1, 2, 'Billy Cobham', 261851, 8538199, 0.99),
-(124, 'Snoopy''s search-Red baron', 13, 1, 2, 'Billy Cobham', 456071, 15075616, 0.99),
-(131, 'Intro/ Low Down', 14, 1, 3, NULL, 323683, 10642901, 0.99),
-(132, '13 Years Of Grief', 14, 1, 3, NULL, 246987, 8137421, 0.99),
-(144, 'Heart Of Gold', 15, 1, 3, NULL, 194873, 6417460, 0.99),
-(145, 'Snowblind', 15, 1, 3, NULL, 420022, 13842549, 0.99),
-(149, 'Black Sabbath', 16, 1, 3, NULL, 382066, 12440200, 0.99),
-(150, 'The Wizard', 16, 1, 3, NULL, 264829, 8646737, 0.99),
-(156, 'Wheels Of Confusion The Straightener', 17, 1, 3, 'Tony Iommi, Bill Ward, Geezer Butler, Ozzy Osbourne', 494524, 16065830, 0.99),
-(157, 'Tomorrow''s Dream', 17, 1, 3, 'Tony Iommi, Bill Ward, Geezer Butler, Ozzy Osbourne', 192496, 6252071, 0.99),
-(403, 'Bumbo Da Mangueira', 34, 1, 7, 'Various', 270158, 9073350, 0.99),
-(404, 'Mr Funk Samba', 34, 1, 7, 'Various', 213890, 7102545, 0.99),
-(3389, 'Revelations', 271, 2, 23, NULL, 252376, 4111051, 0.99),
+(1, 'For Those About To Rock (We Salute You)', 1, 1, 1, 'Angus Young, Malcolm Young, Brian Johnson', 343719, 11170334, 0.99);
+INSERT INTO Track (TrackId, Name, AlbumId, MediaTypeId, GenreId, Composer, Milliseconds, Bytes, UnitPrice) VALUES
+(6, 'Put The Finger On You', 1, 1, 1, 'Angus Young, Malcolm Young, Brian Johnson', 205662, 6713451, 0.99);
+INSERT INTO Track (TrackId, Name, AlbumId, MediaTypeId, GenreId, Composer, Milliseconds, Bytes, UnitPrice) VALUES
+(2, 'Balls to the Wall', 2, 2, 1, NULL, 342562, 5510424, 0.99);
+INSERT INTO Track (TrackId, Name, AlbumId, MediaTypeId, GenreId, Composer, Milliseconds, Bytes, UnitPrice) VALUES
+(3, 'Fast As a Shark', 3, 2, 1, 'F. Baltes, S. Kaufman, U. Dirkscneider and W. Hoffman', 230619, 3990994, 0.99);
+INSERT INTO Track (TrackId, Name, AlbumId, MediaTypeId, GenreId, Composer, Milliseconds, Bytes, UnitPrice) VALUES
+(4, 'Restless and Wild', 3, 2, 1, 'F. Baltes, R.A. Smith-Diesel, S. Kaufman, U. Dirkscneider and W. Hoffman', 252051, 4331779, 0.99);
+INSERT INTO Track (TrackId, Name, AlbumId, MediaTypeId, GenreId, Composer, Milliseconds, Bytes, UnitPrice) VALUES
+(16, 'Dog Eat Dog', 4, 1, 1, 'AC DC', 215196, 7032162, 0.99);
+INSERT INTO Track (TrackId, Name, AlbumId, MediaTypeId, GenreId, Composer, Milliseconds, Bytes, UnitPrice) VALUES
+(17, 'Let There Be Rock', 4, 1, 1, 'AC DC', 366654, 12021261, 0.99);
+INSERT INTO Track (TrackId, Name, AlbumId, MediaTypeId, GenreId, Composer, Milliseconds, Bytes, UnitPrice) VALUES
+(23, 'Walk On Water', 5, 1, 1, 'Steven Tyler, Joe Perry, Jack Blades, Tommy Shaw', 295680, 9719579, 0.99);
+INSERT INTO Track (TrackId, Name, AlbumId, MediaTypeId, GenreId, Composer, Milliseconds, Bytes, UnitPrice) VALUES
+(24, 'Love In An Elevator', 5, 1, 1, 'Steven Tyler, Joe Perry', 321828, 10552051, 0.99);
+INSERT INTO Track (TrackId, Name, AlbumId, MediaTypeId, GenreId, Composer, Milliseconds, Bytes, UnitPrice) VALUES
+(38, 'All I Really Want', 6, 1, 1, 'Alanis Morissette and Glenn Ballard', 284891, 9375567, 0.99);
+INSERT INTO Track (TrackId, Name, AlbumId, MediaTypeId, GenreId, Composer, Milliseconds, Bytes, UnitPrice) VALUES
+(39, 'You Oughta Know', 6, 1, 1, 'Alanis Morissette and Glenn Ballard', 249234, 8196916, 0.99);
+INSERT INTO Track (TrackId, Name, AlbumId, MediaTypeId, GenreId, Composer, Milliseconds, Bytes, UnitPrice) VALUES
+(40, 'Perfect', 6, 1, 1, 'Alanis Morissette and Glenn Ballard', 188133, 6145404, 0.99);
+INSERT INTO Track (TrackId, Name, AlbumId, MediaTypeId, GenreId, Composer, Milliseconds, Bytes, UnitPrice) VALUES
+(51, 'We Die Young', 7, 1, 1, 'Jerry Cantrell', 152084, 4925362, 0.99);
+INSERT INTO Track (TrackId, Name, AlbumId, MediaTypeId, GenreId, Composer, Milliseconds, Bytes, UnitPrice) VALUES
+(52, 'Man In The Box', 7, 1, 1, 'Jerry Cantrell, Layne Staley', 286641, 9310272, 0.99);
+INSERT INTO Track (TrackId, Name, AlbumId, MediaTypeId, GenreId, Composer, Milliseconds, Bytes, UnitPrice) VALUES
+(63, 'Desafinado', 8, 1, 2, NULL, 185338, 5990473, 0.99);
+INSERT INTO Track (TrackId, Name, AlbumId, MediaTypeId, GenreId, Composer, Milliseconds, Bytes, UnitPrice) VALUES
+(64, 'Garota De Ipanema', 8, 1, 2, NULL, 285048, 9348428, 0.99);
+INSERT INTO Track (TrackId, Name, AlbumId, MediaTypeId, GenreId, Composer, Milliseconds, Bytes, UnitPrice) VALUES
+(77, 'Enter Sandman', 9, 1, 3, 'Apocalyptica', 221701, 7286305, 0.99);
+INSERT INTO Track (TrackId, Name, AlbumId, MediaTypeId, GenreId, Composer, Milliseconds, Bytes, UnitPrice) VALUES
+(78, 'Master Of Puppets', 9, 1, 3, 'Apocalyptica', 436453, 14375310, 0.99);
+INSERT INTO Track (TrackId, Name, AlbumId, MediaTypeId, GenreId, Composer, Milliseconds, Bytes, UnitPrice) VALUES
+(85, 'Cochise', 10, 1, 1, 'Audioslave Chris Cornell', 222380, 5339931, 0.99);
+INSERT INTO Track (TrackId, Name, AlbumId, MediaTypeId, GenreId, Composer, Milliseconds, Bytes, UnitPrice) VALUES
+(86, 'Show Me How to Live', 10, 1, 1, 'Audioslave Chris Cornell', 277890, 6672176, 0.99);
+INSERT INTO Track (TrackId, Name, AlbumId, MediaTypeId, GenreId, Composer, Milliseconds, Bytes, UnitPrice) VALUES
+(99, 'Your Time Has Come', 11, 1, 4, 'Cornell, Commerford, Morello, Wilk', 255529, 8273592, 0.99);
+INSERT INTO Track (TrackId, Name, AlbumId, MediaTypeId, GenreId, Composer, Milliseconds, Bytes, UnitPrice) VALUES
+(100, 'Out Of Exile', 11, 1, 4, 'Cornell, Commerford, Morello, Wilk', 291291, 9506571, 0.99);
+INSERT INTO Track (TrackId, Name, AlbumId, MediaTypeId, GenreId, Composer, Milliseconds, Bytes, UnitPrice) VALUES
+(111, 'Money', 12, 1, 5, 'Berry Gordy, Jr. Janie Bradford', 147591, 2365897, 0.99);
+INSERT INTO Track (TrackId, Name, AlbumId, MediaTypeId, GenreId, Composer, Milliseconds, Bytes, UnitPrice) VALUES
+(112, 'Long Tall Sally', 12, 1, 5, 'Enotris Johnson Little Richard Robert "Bumps" Blackwell', 106396, 1707084, 0.99);
+INSERT INTO Track (TrackId, Name, AlbumId, MediaTypeId, GenreId, Composer, Milliseconds, Bytes, UnitPrice) VALUES
+(123, 'Quadrant', 13, 1, 2, 'Billy Cobham', 261851, 8538199, 0.99);
+INSERT INTO Track (TrackId, Name, AlbumId, MediaTypeId, GenreId, Composer, Milliseconds, Bytes, UnitPrice) VALUES
+(124, 'Snoopy''s search-Red baron', 13, 1, 2, 'Billy Cobham', 456071, 15075616, 0.99);
+INSERT INTO Track (TrackId, Name, AlbumId, MediaTypeId, GenreId, Composer, Milliseconds, Bytes, UnitPrice) VALUES
+(131, 'Intro/ Low Down', 14, 1, 3, NULL, 323683, 10642901, 0.99);
+INSERT INTO Track (TrackId, Name, AlbumId, MediaTypeId, GenreId, Composer, Milliseconds, Bytes, UnitPrice) VALUES
+(132, '13 Years Of Grief', 14, 1, 3, NULL, 246987, 8137421, 0.99);
+INSERT INTO Track (TrackId, Name, AlbumId, MediaTypeId, GenreId, Composer, Milliseconds, Bytes, UnitPrice) VALUES
+(144, 'Heart Of Gold', 15, 1, 3, NULL, 194873, 6417460, 0.99);
+INSERT INTO Track (TrackId, Name, AlbumId, MediaTypeId, GenreId, Composer, Milliseconds, Bytes, UnitPrice) VALUES
+(145, 'Snowblind', 15, 1, 3, NULL, 420022, 13842549, 0.99);
+INSERT INTO Track (TrackId, Name, AlbumId, MediaTypeId, GenreId, Composer, Milliseconds, Bytes, UnitPrice) VALUES
+(149, 'Black Sabbath', 16, 1, 3, NULL, 382066, 12440200, 0.99);
+INSERT INTO Track (TrackId, Name, AlbumId, MediaTypeId, GenreId, Composer, Milliseconds, Bytes, UnitPrice) VALUES
+(150, 'The Wizard', 16, 1, 3, NULL, 264829, 8646737, 0.99);
+INSERT INTO Track (TrackId, Name, AlbumId, MediaTypeId, GenreId, Composer, Milliseconds, Bytes, UnitPrice) VALUES
+(156, 'Wheels Of Confusion The Straightener', 17, 1, 3, 'Tony Iommi, Bill Ward, Geezer Butler, Ozzy Osbourne', 494524, 16065830, 0.99);
+INSERT INTO Track (TrackId, Name, AlbumId, MediaTypeId, GenreId, Composer, Milliseconds, Bytes, UnitPrice) VALUES
+(157, 'Tomorrow''s Dream', 17, 1, 3, 'Tony Iommi, Bill Ward, Geezer Butler, Ozzy Osbourne', 192496, 6252071, 0.99);
+INSERT INTO Track (TrackId, Name, AlbumId, MediaTypeId, GenreId, Composer, Milliseconds, Bytes, UnitPrice) VALUES
+(403, 'Bumbo Da Mangueira', 34, 1, 7, 'Various', 270158, 9073350, 0.99);
+INSERT INTO Track (TrackId, Name, AlbumId, MediaTypeId, GenreId, Composer, Milliseconds, Bytes, UnitPrice) VALUES
+(404, 'Mr Funk Samba', 34, 1, 7, 'Various', 213890, 7102545, 0.99);
+INSERT INTO Track (TrackId, Name, AlbumId, MediaTypeId, GenreId, Composer, Milliseconds, Bytes, UnitPrice) VALUES
+(3389, 'Revelations', 271, 2, 23, NULL, 252376, 4111051, 0.99);
+INSERT INTO Track (TrackId, Name, AlbumId, MediaTypeId, GenreId, Composer, Milliseconds, Bytes, UnitPrice) VALUES
 (3390, 'One and the Same', 271, 2, 23, NULL, 217732, 3559040, 0.99);
